@@ -1,5 +1,5 @@
 {
-  "installCommand": "npm --prefix client install",
+  "installCommand": "npm --prefix client install && npm --prefix server install --omit=dev",
   "buildCommand": "npm --prefix client run build",
   "outputDirectory": "client/dist",
   "framework": "vite",

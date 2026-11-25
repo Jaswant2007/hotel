@@ -1,71 +1,96 @@
+import { Link } from 'react-router-dom'
+
+const imageCredits = [
+  {
+    title: 'South Indian meal on a banana leaf',
+    author: 'Jose Varghese',
+    source: 'https://wordpress.org/photos/photo/71268977c5/',
+    license: 'https://creativecommons.org/publicdomain/zero/1.0/',
+    licenseName: 'CC0',
+  },
+  {
+    title: 'Port Blair, Andamans, Indian Dosa',
+    author: 'Vyacheslav Argenberg',
+    source: 'https://commons.wikimedia.org/w/index.php?curid=102248530',
+    license: 'https://creativecommons.org/licenses/by/4.0/',
+    licenseName: 'CC BY 4.0',
+  },
+  {
+    title: 'Kapaleeshwarar Temple, Mylapore, Chennai, India',
+    author: 'N. Vivekananthamoorthy',
+    source: 'https://commons.wikimedia.org/wiki/File:Kapaleeshwarar_Temple,_Mylapore,_Chennai,_India.jpg',
+    license: 'https://creativecommons.org/licenses/by/4.0/',
+    licenseName: 'CC BY 4.0',
+  },
+  {
+    title: 'Gopurams of Kapaleeshwarar Temple, Mylapore, Chennai, Tamil Nadu, India (2012)',
+    author: 'H. Grobe',
+    source: 'https://commons.wikimedia.org/wiki/File:Gopurams_of_Kapaleeshwarar_Temple,_Mylapore,_Chennai,_Tamil_Nadu,_India_(2012).jpg',
+    license: 'https://creativecommons.org/licenses/by/3.0/',
+    licenseName: 'CC BY 3.0',
+  },
+]
+
 export default function Footer() {
   return (
     <footer className="mt-20 border-t border-stone-300/40 bg-[#161210] text-stone-300">
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 py-16 sm:grid-cols-2 lg:grid-cols-4">
-        {/* Brand Column */}
-        <div className="lg:col-span-2">
+      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-3">
+        <div className="md:col-span-2">
           <div className="flex items-center gap-3">
-            <span className="relative flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-brand-600 to-brand-800 text-white shadow-sm ring-2 ring-brand-100/20">
+            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-brand-700 text-white ring-2 ring-brand-100/20">
               <span className="font-display text-base font-extrabold italic tracking-tight">SV</span>
             </span>
             <span className="leading-tight">
               <span className="block font-display text-xl font-bold tracking-tight text-white">Hotel Sri Vari</span>
-              <span className="block text-[10px] font-bold uppercase tracking-[0.22em] text-brand-400">
-                Heritage South Indian · Mylapore
-              </span>
+              <span className="block text-xs font-semibold tracking-wide text-brand-300">South Indian food ordering</span>
             </span>
           </div>
-          <p className="mt-4 max-w-sm text-sm leading-relaxed text-stone-400 font-light">
-            An authentic family kitchen serving honest South Indian delicacies since 1998 — stone-ground batter, 4 AM bronze urli sambar, and traditional Kumbakonam degree filter coffee.
+          <p className="mt-4 max-w-xl text-sm leading-6 text-stone-400">
+            Browse the menu by service time, check delivery availability for your area, and review the order total before checkout.
           </p>
-          <div className="mt-6 flex items-center gap-2 text-xs font-semibold text-amber-300/90">
-            <span>✦ Pure Desi Ghee</span>
-            <span>·</span>
-            <span>✦ 100% Traditional Prep</span>
-            <span>·</span>
-            <span>✦ Mylapore, Chennai</span>
-          </div>
         </div>
 
-        {/* Delivery Zones */}
-        <div>
-          <h4 className="font-display text-base font-bold text-white tracking-wide">Delivery Zones</h4>
-          <ul className="mt-4 space-y-2.5 text-xs text-stone-400">
-            <li className="flex justify-between">
-              <span>Central Chennai (600001–06)</span>
-              <span className="text-stone-300 font-bold tabular-nums">₹20</span>
+        <nav aria-label="Footer navigation">
+          <h2 className="font-display text-base font-bold text-white">Explore</h2>
+          <ul className="mt-4 space-y-3 text-sm">
+            <li>
+              <Link to="/menu" className="transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-300">
+                Menu and service times
+              </Link>
             </li>
-            <li className="flex justify-between">
-              <span>Greater Chennai</span>
-              <span className="text-stone-300 font-bold tabular-nums">₹30</span>
-            </li>
-            <li className="flex justify-between">
-              <span>Extended Suburbs</span>
-              <span className="text-stone-300 font-bold tabular-nums">₹40</span>
-            </li>
-            <li className="pt-2 text-leaf-400 font-semibold border-t border-stone-800">
-              ✓ Free delivery on orders above ₹500
+            <li>
+              <Link to="/login" className="transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-300">
+                Staff sign-in
+              </Link>
             </li>
           </ul>
-        </div>
-
-        {/* Contact & Hours */}
-        <div>
-          <h4 className="font-display text-base font-bold text-white tracking-wide">The Dining Room</h4>
-          <ul className="mt-4 space-y-2 text-xs text-stone-400">
-            <li>12, Temple Street, Near Kapaleeshwarar Temple</li>
-            <li>Mylapore, Chennai 600004</li>
-            <li className="pt-1 text-stone-200 font-medium tabular-nums">📞 +91 98400 12345</li>
-            <li className="text-stone-200">✉️ order@hotelsrivar.in</li>
-            <li className="mt-2 text-[11px] text-amber-300/80 font-semibold">
-              Open Daily · 6:30 AM – 10:30 PM
-            </li>
-          </ul>
-        </div>
+        </nav>
       </div>
 
-      <div className="border-t border-stone-800/80 py-6 text-center text-xs text-stone-500">
-        © {new Date().getFullYear()} Hotel Sri Vari · Mylapore, Chennai · All rights reserved
+      <div className="border-t border-stone-800 px-4 py-8 sm:px-6">
+        <div className="mx-auto max-w-7xl">
+          <h2 className="text-sm font-bold text-white">Image credits</h2>
+          <p className="mt-2 text-xs leading-5 text-stone-400">
+            Food images are illustrative and are not photographs of Hotel Sri Vari dishes. Temple photographs show Mylapore landmarks, not the restaurant.
+          </p>
+          <ul className="mt-4 grid gap-x-8 gap-y-3 text-xs leading-5 text-stone-400 md:grid-cols-2">
+            {imageCredits.map((credit) => (
+              <li key={credit.title}>
+                <a href={credit.source} target="_blank" rel="noreferrer" className="font-semibold text-stone-300 underline decoration-stone-600 underline-offset-2 hover:text-white">
+                  {credit.title}
+                </a>
+                {' '}by {credit.author},{' '}
+                <a href={credit.license} target="_blank" rel="noreferrer" className="underline decoration-stone-600 underline-offset-2 hover:text-white">
+                  {credit.licenseName}
+                </a>
+                .
+              </li>
+            ))}
+          </ul>
+          <p className="mt-8 border-t border-stone-800 pt-5 text-xs text-stone-500">
+            © {new Date().getFullYear()} Hotel Sri Vari
+          </p>
+        </div>
       </div>
     </footer>
   )

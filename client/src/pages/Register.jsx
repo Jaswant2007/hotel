@@ -245,7 +245,7 @@ export default function Register() {
                   <input
                     required
                     className="input"
-                    placeholder="Door no, street (e.g. 12 Temple Street)"
+                    placeholder="Door number and street"
                     value={form.line1}
                     onChange={set('line1')}
                   />

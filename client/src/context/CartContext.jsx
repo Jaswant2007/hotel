@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import api from '../lib/api'
 import { useAuth } from './AuthContext'
+import { getCurrentServiceCategory } from '../lib/serviceHours'
 
 const CartContext = createContext(null)
 const STORAGE_KEY = 'hsv_cart'
@@ -19,7 +20,14 @@ export function CartProvider({ children }) {
   const { user } = useAuth()
   const [items, setItems] = useState(loadLocal)
   const [syncing, setSyncing] = useState(false)
+  const [clock, setClock] = useState(() => new Date())
   const skipNextServerPush = useRef(false)
+  const activeCategory = getCurrentServiceCategory(clock)
+
+  useEffect(() => {
+    const timer = setInterval(() => setClock(new Date()), 30_000)
+    return () => clearInterval(timer)
+  }, [])
 
   // Persist locally on every change
   useEffect(() => {
@@ -59,18 +67,18 @@ export function CartProvider({ children }) {
   }, [items, user?._id]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const addItem = useCallback((menuItem, qty = 1) => {
-    // Only night items ('dinner') can be ordered
-    if (menuItem.category && menuItem.category !== 'dinner') {
+    if (!activeCategory || menuItem.category !== activeCategory) {
       return
     }
     setItems((prev) => {
+      if (prev.some((item) => item.menuItem.category !== menuItem.category)) return prev
       const idx = prev.findIndex((i) => i.menuItem._id === menuItem._id)
       if (idx === -1) return [...prev, { menuItem, qty }]
       const next = [...prev]
       next[idx] = { ...next[idx], qty: Math.min(50, next[idx].qty + qty) }
       return next
     })
-  }, [])
+  }, [activeCategory])
 
   const setQty = useCallback((menuItemId, qty) => {
     setItems((prev) =>
@@ -101,8 +109,19 @@ export function CartProvider({ children }) {
   const count = useMemo(() => items.reduce((s, i) => s + i.qty, 0), [items])
 
   const value = useMemo(
-    () => ({ items, addItem, setQty, removeItem, clearCart, qtyOf, subtotal, count, syncing }),
-    [items, addItem, setQty, removeItem, clearCart, qtyOf, subtotal, count, syncing],
+    () => ({
+      items,
+      addItem,
+      setQty,
+      removeItem,
+      clearCart,
+      qtyOf,
+      subtotal,
+      count,
+      syncing,
+      activeCategory,
+    }),
+    [items, addItem, setQty, removeItem, clearCart, qtyOf, subtotal, count, syncing, activeCategory],
   )
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>

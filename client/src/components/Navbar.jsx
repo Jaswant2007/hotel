@@ -61,7 +61,7 @@ export default function Navbar() {
   )
 
   return (
-    <div className="sticky top-4 z-40 px-4">
+    <div className="sticky top-0 z-40 px-4 pt-4">
       <header className="mx-auto flex h-16 max-w-5xl items-center justify-between rounded-full border border-stone-200/80 bg-white/85 px-4 shadow-[0_10px_35px_-10px_rgba(24,20,18,0.12)] backdrop-blur-xl transition-all duration-300">
         <Link to="/" className="flex items-center gap-2.5 pl-1.5" onClick={() => setOpen(false)}>
           <span className="relative flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-brand-600 to-brand-800 text-white shadow-sm ring-2 ring-brand-100">

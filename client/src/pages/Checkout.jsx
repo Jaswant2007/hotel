@@ -329,8 +329,7 @@ export default function Checkout() {
             </button>
 
             <p className="mt-3 text-center text-[11px] leading-relaxed text-stone-400">
-              By placing this order you agree to our terms. Final amounts are calculated on our
-              server. Need help? Call +91 98400 12345.
+              The server recalculates the final amount before placing your order.
             </p>
           </div>
 

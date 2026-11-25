@@ -4,6 +4,7 @@ import MenuItem from '../models/MenuItem.js';
 import { computeDeliveryFee, computeFirstOrderDiscount, buildTotals } from '../utils/pricing.js';
 import { getRazorpay, razorpayConfigured } from '../utils/razorpay.js';
 import { notifyNewOrder, notifyStatusChange } from '../utils/notify.js';
+import { getCurrentServiceCategory } from '../utils/serviceHours.js';
 
 /**
  * POST /api/orders
@@ -28,12 +29,14 @@ export async function createOrder(req, res, next) {
     const byId = new Map(docs.map((d) => [String(d._id), d]));
 
     const orderItems = [];
+    const orderCategories = new Set();
     for (const line of items) {
       const doc = byId.get(String(line.menuItem));
       const qty = Number(line.qty);
       if (!doc || !Number.isInteger(qty) || qty < 1 || qty > 50) {
         return res.status(400).json({ message: 'Cart contains an invalid item' });
       }
+      orderCategories.add(doc.category);
       orderItems.push({
         menuItem: doc._id,
         name: doc.name,
@@ -41,6 +44,13 @@ export async function createOrder(req, res, next) {
         qty,
         image: doc.image,
         isVeg: doc.isVeg,
+      });
+    }
+
+    const activeCategory = getCurrentServiceCategory();
+    if (orderCategories.size !== 1 || !orderCategories.has(activeCategory)) {
+      return res.status(400).json({
+        message: 'Orders are only accepted for one meal slot while that slot is open.',
       });
     }
 

@@ -46,10 +46,9 @@ export default function OrderTracking() {
     <div className="mx-auto max-w-3xl px-4 py-8">
       {justPlaced && (
         <div className="mb-6 animate-fade-up rounded-3xl border border-leaf-200 bg-leaf-50 p-5 text-leaf-900">
-          <h2 className="font-display text-2xl font-extrabold">🎉 Order confirmed!</h2>
+          <h2 className="font-display text-2xl font-extrabold">🎉 Order placed!</h2>
           <p className="mt-1 text-sm text-leaf-800">
-            Thanks — the kitchen has been notified. A confirmation will also be sent to your
-            email/SMS (notification hook is enabled on the server).
+            Thanks — you can follow order status updates on this page.
           </p>
         </div>
       )}
@@ -72,7 +71,7 @@ export default function OrderTracking() {
         {/* ETA banner */}
         <div className={`mt-5 rounded-2xl p-4 text-center ${isActive ? (late ? 'bg-red-50 text-red-700' : 'bg-brand-50 text-brand-800') : 'bg-stone-100 text-stone-600'}`}>
           {order.status === 'delivered' ? (
-            <p className="font-semibold">✅ Delivered — enjoy your meal! Feedback: +91 98400 12345</p>
+            <p className="font-semibold">✅ Delivered — enjoy your meal!</p>
           ) : late ? (
             <p className="font-semibold">⏳ Running a little late — thanks for your patience!</p>
           ) : (
@@ -143,8 +142,7 @@ export default function OrderTracking() {
         <div className="card mt-5 p-6">
           <h2 className="font-display text-xl font-extrabold text-ink">Pickup</h2>
           <p className="mt-2 text-sm text-stone-600">
-            Collect from Hotel Sri Vari, 12 Temple Street, Mylapore, Chennai 600004. Show your
-            order number at the counter.
+            The pickup location has not been configured. Please confirm the collection point with the restaurant before travelling.
           </p>
         </div>
       )}

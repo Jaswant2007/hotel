@@ -82,19 +82,30 @@ async function run() {
   console.log(`✅ Delivery zones seeded: ${ZONES.length}`);
 
   // Staff account
-  const staffEmail = 'staff@hotelsrivar.com';
+  const isProduction = process.env.NODE_ENV === 'production';
+  const staffEmail = process.env.STAFF_EMAIL || (isProduction ? '' : 'staff@hotelsrivar.com');
+  const staffPassword = process.env.STAFF_PASSWORD || (isProduction ? '' : 'staff123');
+  if (!staffEmail || !staffPassword) {
+    throw new Error('Production staff seeding requires STAFF_EMAIL and STAFF_PASSWORD.');
+  }
+
   let staff = await User.findOne({ email: staffEmail });
   if (!staff) {
     staff = await User.create({
       name: 'Hotel Staff',
       email: staffEmail,
       phone: '9840012345',
-      password: 'staff123',
+      password: staffPassword,
       role: 'staff',
       isFirstOrder: false,
       addresses: [],
     });
-    console.log(`✅ Staff account created: ${staffEmail} / staff123`);
+    console.log(`✅ Staff account created: ${staffEmail}`);
+  } else if (isProduction) {
+    staff.password = staffPassword;
+    staff.role = 'staff';
+    await staff.save();
+    console.log(`✅ Production staff credentials updated: ${staffEmail}`);
   } else {
     console.log(`ℹ️ Staff account already exists: ${staffEmail}`);
   }

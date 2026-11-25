@@ -1,10 +1,11 @@
 import axios from 'axios'
 
 /**
- * API client. Talks to the Express backend through the Vite dev proxy
- * (relative /api URLs) so the browser never needs localhost.
+ * API requests use same-origin Vercel functions by default. A separate API
+ * deployment can be selected with VITE_API_BASE_URL.
  */
-export const api = axios.create({ baseURL: '/api' })
+const apiBaseUrl = (import.meta.env.VITE_API_BASE_URL || '/api').replace(/\/+$/, '')
+export const api = axios.create({ baseURL: apiBaseUrl })
 
 export function setToken(token) {
   if (token) api.defaults.headers.common.Authorization = `Bearer ${token}`
@@ -36,8 +37,10 @@ api.interceptors.response.use(
 
 export function errMsg(e) {
   if (e?.isNetwork) {
-    // API unreachable (static preview without a backend / offline)
-    return "The live server isn't reachable from here — you're viewing the static demo. Ordering & auth work in the Arena LIVE PREVIEW or a local run."
+    return 'The sign-in service could not be reached. Check your connection and try again.'
+  }
+  if (e?.status === 405 || e?.status === 503) {
+    return 'The hotel sign-in service is temporarily unavailable. Please try again later or contact the hotel.'
   }
   return e?.message || 'Something went wrong. Please try again.'
 }

@@ -70,29 +70,33 @@ Open **http://localhost:5173**.
 
 | Role   | Email                  | Password  | Use                         |
 | ------ | ---------------------- | --------- | --------------------------- |
-| Staff  | staff@hotelsrivar.com  | staff123  | Kitchen queue at `/staff`   |
+| Local demo staff | staff@hotelsrivar.com | staff123 | Local development only |
 | Customer | (register on the site) | —       | Gets `isFirstOrder: true` → 10 % off |
 
 > The sandbox has no access to fastdl.mongodb.org, so `npm run db` starts
 > **`@rckflr/easydb-server`** — a pure-JS server speaking the real MongoDB wire protocol on
 > `127.0.0.1:27017` with SQLite persistence. Mongoose connects exactly as it would to `mongod`;
 > to use genuine MongoDB, just run `mongod` and keep `MONGO_URI` unchanged.
+>
+> The demo staff password is for local development only. Production staff access must use a
+> separately provisioned account and a unique password.
 
 ## Features
 
 ### Customer
-- **Home** — hero banner, tagline, *Order Now* CTA, popular dishes, about section, footer with delivery areas/fees.
+- **Home** — customer ordering benefits, featured dishes, meal-time links, service windows, and credited illustrative photography.
 - **Auth** — register (name, email, phone, password, default address) & login; JWT sessions
   (7 days); new accounts flagged `isFirstOrder: true`.
-- **Menu** — Morning / Afternoon / Dinner tabs (auto-selected by clock), veg/non-veg tags,
-  images, descriptions, ₹ prices, quantity stepper + add to cart.
+- **Menu** — Morning / Afternoon / Dinner tabs (auto-selected by clock), search, vegetarian/non-vegetarian
+  filters, service-window availability, dish details, prices, quantity stepper + add to cart.
 - **Cart** — items, quantities, subtotal, empty states; synced to localStorage + server cart API.
-- **Checkout** — saved addresses or one-time address, pickup toggle, pincode-based delivery fee
+- **Checkout** — saved addresses or one-time address, pickup toggle (pickup location still needs venue confirmation),
+  pincode-based delivery fee
   (₹20 / ₹30 / ₹40 zones, free above ₹500), automatic **10 % first-order discount**, bill
   breakdown `Subtotal → Discount → Delivery Fee → Total`, **Razorpay** online payment
   (demo mode when keys are not configured) or **Cash on Delivery**.
 - **Tracking** — status flow *Placed → Confirmed → Preparing → Out for Delivery → Delivered*
-  with live polling every 8 s, ETA countdown, status timeline, on-screen confirmation.
+  with live polling every 8 s, ETA countdown, status timeline, and on-screen updates.
 - **Profile** — edit name/email/phone, manage addresses, change password, order history with
   status + **reorder**.
 
@@ -139,4 +143,25 @@ See `server/.env.example`.
 
 - Menu items & prices are **Chennai-area demo pricing — confirm before going live** (also shown on the Menu page).
 - Email/SMS notifications are stubbed as a pluggable hook in `server/src/utils/notify.js`.
-- All dish/hero images in `client/public/images/` are placeholders — replace with the hotel’s own photos.
+- Menu-item photos remain placeholders. The home page also uses illustrative food photos and local landmark
+  photos; credits and license links are shown in the footer. Replace these with venue-approved photos before launch.
+- The pickup address and customer support contact details have not been provided; do not publish invented details.
+
+## Vercel deployment
+
+The project serves the Vite client and the Express API from the same Vercel deployment.
+Requests under `/api/*` are handled by `api/[[...path]].mjs`; other routes fall back to the
+React app. The API requires these Vercel environment variables in each deployment environment:
+
+- `MONGO_URI` — a network-accessible MongoDB connection string.
+- `JWT_SECRET` — a long, unique secret used to sign sessions.
+
+Optional server variables include `JWT_EXPIRES_IN`, `RAZORPAY_KEY_ID`,
+`RAZORPAY_KEY_SECRET`, and `RAZORPAY_WEBHOOK_SECRET`. Do not add credentials to source control.
+For a separate API host, set `VITE_API_BASE_URL` to its `/api` base URL; otherwise the client
+uses the same-origin Vercel functions.
+
+Seed the database from a trusted environment before opening ordering to customers. In production,
+set `STAFF_EMAIL` and `STAFF_PASSWORD` before running the seed script; production seeding refuses
+to create the bundled demo account. Never use `staff123` for a live staff account. The seed menu
+and prices are samples and should be confirmed before launch.

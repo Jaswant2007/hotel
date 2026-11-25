@@ -2,11 +2,15 @@ import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import api, { seedMenu } from '../lib/api'
 import MenuItemCard from '../components/MenuItemCard'
-import Spinner from '../components/Spinner'
+
+const serviceWindows = [
+  { slot: 'morning', title: 'Morning Tiffin', time: '6:30 AM–11:00 AM', examples: 'Idli, dosa, pongal and filter coffee' },
+  { slot: 'afternoon', title: 'Afternoon Feast', time: '12:00 PM–3:30 PM', examples: 'Meals, rice dishes and biryani' },
+  { slot: 'dinner', title: 'Night Tiffin', time: '7:00 PM–10:30 PM', examples: 'Parotta, kurma and Chettinad dishes' },
+]
 
 export default function Home() {
-  const [popular, setPopular] = useState(() => seedMenu.filter((i) => i.isPopular).slice(0, 6))
-  const [error, setError] = useState('')
+  const [popular, setPopular] = useState(() => seedMenu.filter((item) => item.isPopular).slice(0, 6))
   const [offline, setOffline] = useState(false)
   const navigate = useNavigate()
 
@@ -14,286 +18,189 @@ export default function Home() {
     api
       .get('/menu/popular')
       .then((res) => {
-        if (res.data && Array.isArray(res.data.items) && res.data.items.length > 0) {
+        if (Array.isArray(res.data?.items) && res.data.items.length > 0) {
           setPopular(res.data.items)
         }
       })
-      .catch(() => {
-        setOffline(true)
-      })
+      .catch(() => setOffline(true))
   }, [])
 
   return (
-    <div className="relative overflow-hidden pb-16">
+    <div className="pb-20">
       {offline && (
-        <div className="bg-ink px-4 py-2 text-center text-xs font-medium text-stone-300">
-          📡 Offline Demo Mode — Menu &amp; cart are fully operational locally.
-        </div>
+        <p role="status" className="mx-auto mt-4 max-w-7xl px-4 text-sm text-stone-700 sm:px-6">
+          Menu preview is available. Sign-in and checkout need a live connection.
+        </p>
       )}
 
-      {/* ---------- Hero Section (Editorial Luxury) ---------- */}
-      <section className="relative mx-auto mt-4 max-w-7xl px-4 sm:px-6">
-        <div className="relative min-h-[78vh] overflow-hidden rounded-[2.5rem] bg-ink shadow-doppel border border-stone-800/40">
-          {/* Background Imagery with rich cinematic grade */}
-          <img
-            src="/images/dishes/hero.jpg"
-            alt="Authentic South Indian feast served on fresh banana leaf at Hotel Sri Vari"
-            className="absolute inset-0 h-full w-full object-cover opacity-60 scale-105 transition-transform duration-1000 ease-out"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/65 to-black/35" />
-          <div className="absolute inset-0 bg-gradient-to-r from-ink/90 via-ink/40 to-transparent" />
-
-          {/* Hero Content Container */}
-          <div className="relative z-10 flex min-h-[78vh] flex-col justify-end p-6 sm:p-12 lg:p-16 max-w-3xl">
-            {/* Micro Eyebrow Tag */}
-            <div className="w-fit inline-flex items-center gap-2 rounded-full border border-amber-300/30 bg-amber-400/10 px-4 py-1.5 backdrop-blur-md animate-fade-up">
-              <span className="h-1.5 w-1.5 rounded-full bg-amber-400 animate-pulse" />
-              <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-amber-200">
-                Heritage South Indian Dining · Estd. 1998
-              </span>
-            </div>
-
-            {/* Editorial Headline */}
-            <h1 className="mt-6 font-display text-4xl font-extrabold tracking-tight text-cream-50 sm:text-6xl lg:text-7xl leading-[1.08] animate-fade-up">
-              The soul of Mylapore, <br />
-              <span className="italic font-normal text-amber-200/90 font-display">delivered hot</span> to your table.
+      <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:py-12">
+        <div className="grid items-center gap-8 lg:grid-cols-[0.86fr_1.14fr] lg:gap-10">
+          <div className="py-5 sm:py-10">
+            <h1 className="max-w-xl font-display text-4xl font-extrabold leading-[1.05] tracking-tight text-ink sm:text-6xl lg:text-7xl">
+              Meals from Mylapore.
             </h1>
-
-            {/* Description */}
-            <p className="mt-5 max-w-xl text-base sm:text-lg leading-relaxed text-stone-300 animate-fade-up font-light">
-              Steaming Mallipoo idlis, crisp golden ghee roast dosas, and fragrant Chettinad specialties.
-              Stone-ground daily and cooked with heirloom recipes.
+            <p className="mt-5 max-w-lg text-base leading-7 text-stone-700 sm:text-lg">
+              South Indian tiffin, meals and dinner favourites. Choose your dishes, see your total, and follow your order online.
             </p>
-
-            {/* Action Buttons (Button-in-Button Pattern) */}
-            <div className="mt-8 flex flex-wrap items-center gap-4 animate-fade-up">
-              <button
-                onClick={() => navigate('/menu')}
-                className="btn-island"
-              >
-                <span>Explore Full Menu</span>
-                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white/20 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-0.5">
-                  ↗
-                </span>
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <button onClick={() => navigate('/menu')} className="btn-island min-h-12">
+                Browse the menu <span aria-hidden="true">→</span>
               </button>
-
               <a
-                href="#heritage"
-                className="inline-flex items-center justify-center rounded-full border border-white/25 bg-white/10 px-6 py-3.5 text-sm font-semibold text-white backdrop-blur-md hover:bg-white/20 hover:border-white/40 active:scale-95 transition-all duration-300"
+                href="#service-hours"
+                className="inline-flex min-h-12 items-center rounded-full px-5 text-sm font-semibold text-ink transition-colors hover:bg-stone-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
               >
-                Our Heritage Story
+                View meal times
               </a>
             </div>
-
-            {/* Feature Highlights Strip */}
-            <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-3 pt-6 border-t border-white/10 text-xs font-medium text-stone-300">
-              <span className="inline-flex items-center gap-2">
-                <span className="text-amber-400">✦</span> 30–45 Min Swift Delivery
-              </span>
-              <span className="inline-flex items-center gap-2">
-                <span className="text-amber-400">✦</span> Pure Ghee &amp; Cast Bronze Simmer
-              </span>
-              <span className="inline-flex items-center gap-2">
-                <span className="text-amber-400">✦</span> 10% Off First Order
-              </span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ---------- Popular Dishes (Double-Bezel Grid) ---------- */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 py-20 lg:py-28">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-10 border-b border-stone-200/60">
-          <div>
-            <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-brand-700">
-              <span>Signature Selections</span>
-            </div>
-            <h2 className="mt-2 font-display text-3xl sm:text-5xl font-extrabold text-ink tracking-tight">
-              What Chennai orders on repeat
-            </h2>
-            <p className="mt-2 text-sm sm:text-base text-stone-600 max-w-lg">
-              Freshly prepared across our breakfast, afternoon meals, and dinner tiffin slots.
+            <p className="mt-7 max-w-lg text-sm leading-6 text-stone-600">
+              Your first order gets 10% off. Delivery charges are shown before you place your order.
             </p>
           </div>
-
-          <Link
-            to="/menu"
-            className="btn-island-outline self-start sm:self-auto shrink-0"
-          >
-            <span>Browse Full Menu</span>
-            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-stone-100 transition-transform duration-300 group-hover:translate-x-0.5">
-              →
-            </span>
-          </Link>
+          <figure className="relative min-h-[320px] overflow-hidden bg-leaf-100 sm:min-h-[460px] lg:min-h-[560px]">
+            <img
+              src="/images/found/a-top-down-view-of-a-traditional.jpg"
+              alt="A South Indian meal arranged on a banana leaf"
+              className="absolute inset-0 h-full w-full object-cover [clip-path:ellipse(55%_47%_at_50%_50%)]"
+            />
+            <figcaption className="absolute bottom-5 left-1/2 -translate-x-1/2 rounded-full bg-white px-5 py-2 text-sm font-semibold text-ink">
+              Illustrative meal photo, not from our kitchen
+            </figcaption>
+          </figure>
         </div>
-
-        {error && <p className="mt-8 rounded-2xl bg-red-50 p-5 text-sm text-red-700 border border-red-200">{error}</p>}
-
-        {!popular && !error && (
-          <div className="mt-12 py-16">
-            <Spinner label="Curating today’s kitchen specials…" full />
-          </div>
-        )}
-
-        {popular && (
-          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {popular.map((item) => (
-              <MenuItemCard key={item._id} item={item} />
-            ))}
-          </div>
-        )}
       </section>
 
-      {/* ---------- Heritage Bento Grid (The Sri Vari Standard) ---------- */}
-      <section id="heritage" className="mx-auto max-w-7xl px-4 sm:px-6 py-16 lg:py-24">
-        <div className="text-center max-w-2xl mx-auto mb-14">
-          <span className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.22em] text-brand-700 bg-brand-50 border border-brand-200/60">
-            The Sri Vari Philosophy
-          </span>
-          <h2 className="mt-3 font-display text-3xl sm:text-5xl font-extrabold text-ink tracking-tight">
-            Heirloom recipes, zero compromises
-          </h2>
-          <p className="mt-3 text-stone-600 text-sm sm:text-base">
-            Behind every plate of crispy dosa and fragrant sambar lies 25+ years of daily devotion to South Indian culinary tradition.
+      <section className="mx-auto grid max-w-7xl gap-8 px-4 py-12 sm:px-6 md:grid-cols-3" aria-label="Ordering benefits">
+        <div>
+          <h2 className="font-display text-xl font-bold text-ink">Know the total first</h2>
+          <p className="mt-2 text-base leading-6 text-stone-700">
+            Delivery fees depend on your area, and the full bill is shown before checkout.
           </p>
         </div>
+        <div>
+          <h2 className="font-display text-xl font-bold text-ink">Follow your order</h2>
+          <p className="mt-2 text-base leading-6 text-stone-700">
+            Check each kitchen status from your account and see when your order is delivered.
+          </p>
+        </div>
+        <div>
+          <h2 className="font-display text-xl font-bold text-ink">Save on your first order</h2>
+          <p className="mt-2 text-base leading-6 text-stone-700">
+            The 10% first-order discount is applied automatically at checkout.
+          </p>
+        </div>
+      </section>
 
-        {/* Asymmetrical Bento Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {/* Bento Item 1: Large Featured Card */}
-          <div className="md:col-span-2 doppel-shell group">
-            <div className="doppel-core h-full flex flex-col justify-between p-8 sm:p-10 relative overflow-hidden">
-              <div className="relative z-10 max-w-md">
-                <span className="chip bg-brand-100 text-brand-800 text-[10px] uppercase tracking-wider">
-                  Morning 4:00 AM Tradition
-                </span>
-                <h3 className="mt-4 font-display text-2xl sm:text-3xl font-extrabold text-ink">
-                  The Bronze Urli Sambar Simmer
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-stone-600">
-                  We don’t use shortcuts or pre-packaged pastes. Every morning begins with small shallots, fresh drumstick, and Madras coriander seeds ground fresh on granite mills, slow-simmered in traditional heavy bronze vessels.
-                </p>
-              </div>
-              <div className="mt-8 flex items-center gap-6 pt-6 border-t border-stone-100 relative z-10">
-                <div>
-                  <span className="block font-display text-2xl font-bold text-brand-700 tabular-nums">14 hrs</span>
-                  <span className="text-xs text-stone-500 font-medium">Batter fermentation</span>
-                </div>
-                <div className="h-8 w-px bg-stone-200" />
-                <div>
-                  <span className="block font-display text-2xl font-bold text-brand-700 tabular-nums">100%</span>
-                  <span className="text-xs text-stone-500 font-medium">Pure Desi Ghee</span>
-                </div>
-                <div className="h-8 w-px bg-stone-200" />
-                <div>
-                  <span className="block font-display text-2xl font-bold text-brand-700 tabular-nums">0</span>
-                  <span className="text-xs text-stone-500 font-medium">Artificial additives</span>
-                </div>
-              </div>
-            </div>
+      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:py-20">
+        <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
+          <div>
+            <h2 className="font-display text-3xl font-bold tracking-tight text-ink sm:text-5xl">
+              A few menu favourites
+            </h2>
+            <p className="mt-3 max-w-xl text-base leading-6 text-stone-700">
+              Browse by meal time, check dish descriptions and prices, then add items while that service is open.
+            </p>
           </div>
+          <Link to="/menu" className="btn-island-outline min-h-12 shrink-0">
+            Explore the full menu <span aria-hidden="true">→</span>
+          </Link>
+        </div>
+        <div className="mt-9 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {popular.map((item) => (
+            <MenuItemCard key={item._id} item={item} />
+          ))}
+        </div>
+      </section>
 
-          {/* Bento Item 2: Filter Kaapi Craft */}
-          <div className="doppel-shell group">
-            <div className="doppel-core h-full flex flex-col justify-between p-8 sm:p-10 bg-gradient-to-br from-amber-50/60 to-white">
-              <div>
-                <span className="chip bg-amber-100 text-amber-900 text-[10px] uppercase tracking-wider">
-                  The Chennai Ritual
-                </span>
-                <h3 className="mt-4 font-display text-2xl font-extrabold text-ink">
-                  Kumbakonam Degree Filter Kaapi
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-stone-600">
-                  Drip-brewed from shade-grown Chikmagalur plantation beans with 15% chicory blend. Served piping hot with thick frothy milk.
-                </p>
-              </div>
-              <div className="mt-6 flex items-center justify-between text-xs font-bold text-amber-800">
-                <span>Brewed fresh each hour</span>
-                <span className="text-lg">☕</span>
-              </div>
+      <section id="service-hours" className="bg-stone-200/70 py-16 lg:py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6">
+          <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-end">
+            <div>
+              <h2 className="font-display text-3xl font-bold tracking-tight text-ink sm:text-5xl">
+                Three menus, set by the hour.
+              </h2>
+              <p className="mt-4 max-w-lg text-base leading-7 text-stone-700">
+                Each menu stays visible all day. Add items to your cart when its service window is open.
+              </p>
+              <figure className="mt-6">
+                <img
+                  src="/images/found/port-blair-andamans-indian-dosa.jpg"
+                  alt="Illustrative South Indian dosa served with chutney"
+                  loading="lazy"
+                  className="aspect-[16/9] w-full object-cover"
+                />
+                <figcaption className="mt-2 text-sm text-stone-600">Serving suggestion, not a Hotel Sri Vari dish photo.</figcaption>
+              </figure>
             </div>
-          </div>
-
-          {/* Bento Item 3: Banana Leaf Meals */}
-          <div className="doppel-shell group">
-            <div className="doppel-core h-full flex flex-col justify-between p-8">
-              <div>
-                <span className="chip bg-leaf-100 text-leaf-800 text-[10px] uppercase tracking-wider">
-                  Afternoon Feast
-                </span>
-                <h3 className="mt-3 font-display text-xl font-bold text-ink">
-                  Banana Leaf Saapadu
-                </h3>
-                <p className="mt-2 text-xs leading-relaxed text-stone-600">
-                  Kootu, poriyal, rasam, appalam, vadai, and paayasam. The gold standard of Tamil Nadu midday dining.
-                </p>
-              </div>
-              <div className="mt-6 inline-flex items-center gap-1.5 text-xs font-bold text-leaf-700">
-                <span>Available 11:30 AM – 3:30 PM</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Bento Item 4: Chettinad Night Tiffin */}
-          <div className="md:col-span-2 doppel-shell group">
-            <div className="doppel-core h-full flex flex-col sm:flex-row items-center justify-between p-8 sm:p-10 gap-6">
-              <div className="max-w-md">
-                <span className="chip bg-brand-100 text-brand-800 text-[10px] uppercase tracking-wider">
-                  Evening &amp; Dinner
-                </span>
-                <h3 className="mt-3 font-display text-2xl font-extrabold text-ink">
-                  Flaky Parottas &amp; Fiery Kurma
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-stone-600">
-                  Hand-tossed flaky layered parottas paired with slow-simmered Chettinad salna and spicy egg or vegetable roast.
-                </p>
-              </div>
-              <button
-                onClick={() => navigate('/menu')}
-                className="btn-island shrink-0"
-              >
-                <span>Order Dinner Now</span>
-                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white/20">
-                  →
-                </span>
-              </button>
+            <div className="grid gap-4 sm:grid-cols-3">
+              {serviceWindows.map((window) => (
+                <article key={window.slot} className="bg-white p-5">
+                  <h3 className="font-display text-xl font-bold text-ink">{window.title}</h3>
+                  <p className="mt-2 text-sm font-semibold text-brand-700">{window.time}</p>
+                  <p className="mt-3 text-sm leading-6 text-stone-700">{window.examples}</p>
+                  <Link
+                    to={`/menu?slot=${window.slot}`}
+                    className="mt-5 inline-flex min-h-10 items-center text-sm font-bold text-brand-700 hover:text-brand-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
+                  >
+                    View this menu <span className="ml-2" aria-hidden="true">→</span>
+                  </Link>
+                </article>
+              ))}
             </div>
           </div>
         </div>
       </section>
 
-      {/* ---------- Final High-End CTA Banner ---------- */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 py-12">
-        <div className="doppel-shell p-2 sm:p-3 bg-gradient-to-r from-brand-900 via-brand-800 to-ink">
-          <div className="rounded-[calc(2rem-0.375rem)] bg-gradient-to-r from-brand-800/90 to-ink/90 p-8 sm:p-16 text-center text-white relative overflow-hidden border border-white/10 shadow-2xl">
-            {/* Subtle background glow */}
-            <div className="absolute -right-20 -top-20 h-64 w-64 rounded-full bg-brand-500/20 blur-3xl" />
-            <div className="absolute -left-20 -bottom-20 h-64 w-64 rounded-full bg-amber-500/20 blur-3xl" />
+      <section className="mx-auto grid max-w-7xl gap-8 px-4 py-16 sm:px-6 lg:grid-cols-[0.8fr_1.2fr] lg:items-center lg:py-20">
+        <div>
+          <p className="text-base font-semibold text-brand-700">Mylapore, Chennai</p>
+          <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-ink sm:text-5xl">
+            A Mylapore landmark, in pictures.
+          </h2>
+          <p className="mt-4 text-base leading-7 text-stone-700">
+            These photographs show Kapaleeshwarar Temple, not Hotel Sri Vari or its premises.
+          </p>
+        </div>
+        <div className="grid gap-4 sm:grid-cols-2">
+          <figure className="sm:col-span-2">
+            <img
+              src="/images/found/kapaleeshwarar-temple-mylapore-chennai-india.jpg"
+              alt="Kapaleeshwarar Temple and its tank in Mylapore, Chennai"
+              loading="lazy"
+              className="aspect-[16/8] w-full object-cover"
+            />
+            <figcaption className="mt-2 text-sm text-stone-700">
+              Kapaleeshwarar Temple, Mylapore. Photograph by N. Vivekananthamoorthy.
+            </figcaption>
+          </figure>
+          <figure className="sm:col-span-2">
+            <img
+              src="/images/found/gopurams-of-kapaleeshwarar-temple-mylapore-chennai-tamil.jpg"
+              alt="Historic view of the Kapaleeshwarar Temple gopurams"
+              loading="lazy"
+              className="aspect-[16/8] w-full object-cover"
+            />
+            <figcaption className="mt-2 text-sm text-stone-700">
+              Temple gopurams in 2012. Photograph by H. Grobe.
+            </figcaption>
+          </figure>
+        </div>
+      </section>
 
-            <div className="relative z-10 max-w-2xl mx-auto">
-              <span className="chip bg-white/20 text-white backdrop-blur-md px-3.5 py-1 text-[11px] uppercase tracking-[0.2em]">
-                First Order Privilege
-              </span>
-              <h2 className="mt-4 font-display text-3xl sm:text-5xl font-extrabold tracking-tight">
-                Craving honest South Indian food?
-              </h2>
-              <p className="mt-3 text-stone-200 text-base sm:text-lg leading-relaxed font-light">
-                Order now and enjoy an automatic <strong>10% discount</strong> on your first order. Packed securely in insulated containers so it arrives piping hot.
-              </p>
-
-              <div className="mt-8 flex justify-center">
-                <button
-                  onClick={() => navigate('/menu')}
-                  className="inline-flex items-center justify-between gap-4 rounded-full bg-white px-8 py-4 text-sm font-bold text-ink shadow-2xl hover:bg-stone-100 active:scale-95 transition-all duration-300 ease-fluid group"
-                >
-                  <span>Begin Your Order</span>
-                  <span className="flex h-7 w-7 items-center justify-center rounded-full bg-brand-600 text-white transition-transform duration-300 group-hover:translate-x-1">
-                    ↗
-                  </span>
-                </button>
-              </div>
-            </div>
+      <section className="mx-4 bg-brand-900 px-6 py-12 text-white sm:mx-6 sm:px-12 lg:mx-auto lg:max-w-7xl lg:py-16">
+        <div className="mx-auto flex max-w-5xl flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
+          <div>
+            <h2 className="font-display text-3xl font-bold sm:text-4xl">Ready to choose your meal?</h2>
+            <p className="mt-3 max-w-xl text-base leading-6 text-stone-100">
+              Pick a service time, browse the dishes, and see your order total before checkout.
+            </p>
           </div>
+          <Link
+            to="/menu"
+            className="inline-flex min-h-12 shrink-0 items-center rounded-full bg-white px-6 text-sm font-bold text-ink transition-colors hover:bg-stone-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          >
+            View the menu <span className="ml-3" aria-hidden="true">→</span>
+          </Link>
         </div>
       </section>
     </div>

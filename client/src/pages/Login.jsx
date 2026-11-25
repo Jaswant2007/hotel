@@ -11,7 +11,7 @@ export default function Login() {
   const location = useLocation()
 
   // Tabs: 'otp' | 'password'
-  const [tab, setTab] = useState('otp')
+  const [tab, setTab] = useState('password')
   // Step: 1 = Enter Email, 2 = Enter OTP Code
   const [step, setStep] = useState(1)
 
@@ -76,7 +76,7 @@ export default function Login() {
       await verifyOtp({ email: email.trim(), token: otpCode })
       navigate(from, { replace: true })
     } catch (err) {
-      setError(formatAuthError(err))
+      setError(err?.status || err?.isNetwork ? errMsg(err) : formatAuthError(err))
     } finally {
       setBusy(false)
     }
@@ -98,7 +98,26 @@ export default function Login() {
   }
 
   return (
-    <div className="mx-auto flex min-h-[72vh] max-w-md flex-col justify-center px-4 sm:px-6 py-12">
+    <div className="mx-auto grid min-h-[72vh] max-w-6xl items-center gap-8 px-4 py-10 sm:px-6 lg:grid-cols-[1fr_0.88fr] lg:gap-14">
+      <section className="relative hidden min-h-[620px] overflow-hidden rounded-[2rem] bg-ink lg:block">
+        <img
+          src="/images/dishes/hero.jpg"
+          alt="South Indian dishes prepared at Hotel Sri Vari"
+          className="absolute inset-0 h-full w-full object-cover opacity-65"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/35 to-transparent" />
+        <div className="relative flex h-full flex-col justify-end p-10 text-white">
+          <p className="max-w-lg font-display text-4xl font-bold leading-tight">
+            Mylapore favourites, a few taps away.
+          </p>
+          <p className="mt-4 max-w-md text-sm leading-6 text-stone-100">
+            Browse the menu, see delivery charges before checkout, and follow your order from the kitchen.
+          </p>
+          <Link to="/menu" className="mt-7 w-fit rounded-full bg-white px-5 py-3 text-sm font-bold text-ink transition-colors hover:bg-stone-100">
+            Browse the menu <span aria-hidden="true">→</span>
+          </Link>
+        </div>
+      </section>
       <div className="doppel-shell p-2">
         <div className="doppel-core p-7 sm:p-8">
           <div className="flex items-center justify-between">
@@ -110,9 +129,9 @@ export default function Login() {
             </span>
           </div>
 
-          <h1 className="mt-3 font-display text-3xl font-extrabold text-ink">Welcome back 👋</h1>
-          <p className="mt-1 text-xs text-stone-500">
-            Sign in to order hot South Indian food from Hotel Sri Vari.
+          <h1 className="mt-3 font-display text-3xl font-extrabold text-ink">Welcome to Sri Vari</h1>
+          <p className="mt-1 text-sm text-stone-600">
+            Sign in to place orders and keep track of your favourites.
           </p>
 
           {/* Tab Selector */}
@@ -129,7 +148,7 @@ export default function Login() {
                   : 'text-stone-500 hover:text-stone-800'
               }`}
             >
-              ✉️ Email OTP Sign-in
+              Email code
             </button>
             <button
               type="button"
@@ -143,7 +162,7 @@ export default function Login() {
                   : 'text-stone-500 hover:text-stone-800'
               }`}
             >
-              🔑 Staff / Password
+              Password
             </button>
           </div>
 
@@ -294,12 +313,14 @@ export default function Login() {
                 </span>
               </button>
 
-              <div className="mt-5 rounded-2xl border border-dashed border-stone-300 bg-stone-50/80 p-3.5 text-xs text-stone-600">
-                <p className="font-bold text-stone-800">Demo Staff Login</p>
-                <p className="mt-1 font-mono text-[11px] text-stone-600">
-                  staff@hotelsrivar.com / staff123
-                </p>
-              </div>
+                {import.meta.env.DEV && (
+                  <div className="mt-5 rounded-2xl border border-dashed border-stone-300 bg-stone-50/80 p-3.5 text-xs text-stone-600">
+                    <p className="font-bold text-stone-800">Local demo staff</p>
+                    <p className="mt-1 text-[11px] text-stone-600">
+                      staff@hotelsrivar.com / staff123
+                    </p>
+                  </div>
+                )}
             </form>
           )}
 

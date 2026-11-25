@@ -4,15 +4,15 @@ import { useAuth } from '../context/AuthContext'
 import { QtyStepper } from '../components/MenuItemCard'
 
 export default function Cart() {
-  const { items, setQty, removeItem, subtotal, count } = useCart()
+  const { items, setQty, removeItem, subtotal, count, activeCategory } = useCart()
   const { user } = useAuth()
   const navigate = useNavigate()
 
   const freeOver = 500
   const toFree = Math.max(0, freeOver - subtotal)
 
-  const nonNightItems = items.filter((i) => i.menuItem?.category && i.menuItem?.category !== 'dinner')
-  const hasRestrictedItems = nonNightItems.length > 0
+  const unavailableItems = items.filter((i) => i.menuItem?.category !== activeCategory)
+  const hasUnavailableItems = unavailableItems.length > 0
 
   if (items.length === 0) {
     return (
@@ -21,7 +21,7 @@ export default function Cart() {
           <div className="doppel-core p-10 flex flex-col items-center">
             <div className="grid h-20 w-20 place-items-center rounded-full bg-brand-50 text-4xl shadow-inner">🛒</div>
             <h1 className="mt-5 font-display text-3xl font-extrabold text-ink">Your cart is empty</h1>
-            <p className="mt-2 text-sm text-stone-500">Explore hot Night Tiffins or view morning &amp; afternoon specialities.</p>
+            <p className="mt-2 text-sm text-stone-500">Explore the menu and order during its meal service hours.</p>
             <Link to="/menu" className="btn-island mt-6">
               <span>Browse Full Menu</span>
               <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white/20">↗</span>
@@ -43,22 +43,24 @@ export default function Cart() {
         </h1>
       </header>
 
-      {hasRestrictedItems && (
+      {hasUnavailableItems && (
         <div className="mb-6 rounded-2xl border border-amber-300 bg-amber-50 p-4 text-xs text-amber-900 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-sm">
           <div className="flex items-center gap-2.5">
-            <span className="text-xl">⚠️</span>
+            <span className="text-xl" aria-hidden="true">!</span>
             <div>
-              <p className="font-bold text-amber-950 text-sm">Notice: Night Slot Orders Only</p>
+              <p className="font-bold text-amber-950 text-sm">
+                {activeCategory ? 'Your cart includes a different meal slot' : 'No meal service is open right now'}
+              </p>
               <p className="text-amber-800 text-xs mt-0.5">
-                Hotel Sri Vari currently accepts orders for <strong>Night Tiffin</strong> items only. Please remove morning or afternoon items to proceed.
+                Keep these items in your cart and order when their meal service opens, or remove them to continue with the open menu.
               </p>
             </div>
           </div>
           <button
-            onClick={() => nonNightItems.forEach((i) => removeItem(i.menuItem._id))}
+            onClick={() => unavailableItems.forEach((i) => removeItem(i.menuItem._id))}
             className="shrink-0 rounded-full bg-amber-800 text-white px-4 py-2 text-xs font-bold hover:bg-amber-900 transition shadow-sm"
           >
-            Remove Non-Night Items
+            Remove unavailable items
           </button>
         </div>
       )}
@@ -137,13 +139,13 @@ export default function Cart() {
               )}
 
               <button
-                disabled={hasRestrictedItems}
+                disabled={hasUnavailableItems}
                 onClick={() => navigate('/checkout')}
                 className={`btn-island w-full mt-6 ${
-                  hasRestrictedItems ? 'opacity-60 cursor-not-allowed hover:translate-y-0' : ''
+                  hasUnavailableItems ? 'opacity-60 cursor-not-allowed hover:translate-y-0' : ''
                 }`}
               >
-                <span>{hasRestrictedItems ? 'Night Items Only Can Be Ordered' : 'Proceed to Checkout'}</span>
+                <span>{hasUnavailableItems ? 'Choose items from one open meal slot' : 'Proceed to Checkout'}</span>
                 <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white/20">→</span>
               </button>
 
