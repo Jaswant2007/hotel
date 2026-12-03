@@ -11,7 +11,6 @@ export default {
           300: '#fbb38a',
           400: '#f6864d',
           500: '#e05a1b',
-          600: '#c8480f', // Heritage Terracotta & Saffron
           700: '#a4360a',
           800: '#7a2708',
           900: '#4d1804',
