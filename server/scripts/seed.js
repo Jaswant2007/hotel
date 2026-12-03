@@ -14,19 +14,19 @@ import User from '../src/models/User.js';
 const MENU = [
   // ---------- Morning ----------
   { name: 'Idli (2pcs)', category: 'morning', price: 40, isVeg: true, isPopular: true, image: '/images/dishes/idli.jpg',
-    description: 'Soft steamed rice cakes served with coconut chutney and hot sambar.' },
-  { name: 'Vada (2pcs)', category: 'morning', price: 35, isVeg: true, isPopular: true, image: '/images/dishes/vada.jpg',
+    description: 'Soft steamed rice cakes served with coconut and tomato chutney and hot sambar.' },
+  { name: 'Vada (1pcs)', category: 'morning', price: 25, isVeg: true, isPopular: true, image: '/images/dishes/vada.jpg',
     description: 'Crispy medu vada, golden fried — best dipped in sambar.' },
-  { name: 'Plain Dosa', category: 'morning', price: 50, isVeg: true, image: '/images/dishes/dosa.jpg',
+  { name: 'Plain Dosa', category: 'morning', price: 70, isVeg: true, image: '/images/dishes/dosa.jpg',
     description: 'Thin, crispy dosa roasted on a hot tawa with chutney and sambar.' },
-  { name: 'Masala Dosa', category: 'morning', price: 70, isVeg: true, isPopular: true, image: '/images/dishes/dosa.jpg',
+  { name: 'Masala Dosa', category: 'morning', price: 90, isVeg: true, isPopular: true, image: '/images/dishes/dosa.jpg',
     description: 'Classic dosa stuffed with spiced potato masala, served with three chutneys.' },
-  { name: 'Pongal', category: 'morning', price: 50, isVeg: true, image: '/images/dishes/pongal.jpg',
+  { name: 'Pongal', category: 'morning', price: 65, isVeg: true, image: '/images/dishes/pongal.jpg',
     description: 'Ven pongal — peppered rice and lentil comfort food with ghee, gingelly oil oggarane.' },
-  { name: 'Upma', category: 'morning', price: 40, isVeg: true, image: '/images/dishes/upma.jpg',
+  { name: 'Upma', category: 'morning', price: 45, isVeg: true, image: '/images/dishes/upma.jpg',
     description: 'Rava upma with mustard, curry leaves and a hint of ginger.' },
-  { name: 'Poori + Kurma', category: 'morning', price: 50, isVeg: true, image: '/images/dishes/poori.jpg',
-    description: 'Two puffed pooris with fragrant coconut kurma.' },
+  { name: 'Poori + Potato Curry', category: 'morning', price: 60, isVeg: true, image: '/images/dishes/poori.jpg',
+    description: 'Two puffed pooris with fragrant Potato Curry.' },
   { name: 'Filter Coffee', category: 'morning', price: 20, isVeg: true, isPopular: true, image: '/images/dishes/filter-coffee.jpg',
     description: 'Strong degree coffee brewed the traditional filter way — 60ml of pure energy.' },
 
@@ -45,7 +45,7 @@ const MENU = [
     description: 'Dum-cooked Chicken biryani with tender pieces, fried onion and raitha.' },
   { name: 'Rasam Rice', category: 'afternoon', price: 50, isVeg: true, image: '/images/dishes/rice.jpg',
     description: 'Steamed rice drowned in hot pepper-tamarind rasam with a spoon of ghee.' },
-
+  { name: 'Veg fried rice', category: 'affternoon' , price: 125  ,isVeg: true , isPopular : true , description : 'Boiled rice with sprinkles of veggies with mild masala serevd',
   // ---------- Dinner ----------
   { name: 'Parotta + Salna (2pcs)', category: 'dinner', price: 50, isVeg: true, isPopular: true, image: '/images/dishes/parotta.jpg',
     description: 'Flaky layered parottas with a rich, spicy salna gravy.' },
