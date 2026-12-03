@@ -6,7 +6,7 @@ export default async function handler(req, res) {
   const jwtSecret = process.env.JWT_SECRET;
   if (!mongoUri || !jwtSecret) {
     return res.status(503).json({
-      message: 'The hotel service is not configured yet. Please try again later.',
+      message: 'Erroe ! File not processed ',
     });
   }
 
