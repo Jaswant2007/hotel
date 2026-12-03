@@ -13,11 +13,11 @@ console.log('connected');
 // 1. insert + unique-ish email lookup
 const u = await User.create({
   name: 'Test User',
-  email: 'test@example.com',
-  phone: '9876543210',
-  password: 'secret123',
+  email: 'user@gmail.com',
+  phone: '9884723802',
+  password: 'user@gmail.com',
   isFirstOrder: true,
-  addresses: [{ label: 'Home', line1: '12 Temple St', city: 'Chennai', pincode: '600004', isDefault: true }],
+  addresses: [{ label: 'Home', line1: '12 Temple St', city: 'Chennai', pincode: '600122', isDefault: true }],
 });
 console.log('user created', String(u._id), 'password hashed:', u.password.startsWith('$2'));
 
